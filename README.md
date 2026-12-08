@@ -4,12 +4,30 @@
 **Grupo:** G45
 **Assunto:** Programação Dinâmica
 
+## Vídeo de apresentação
+
+[![Vídeo de apresentação no YouTube](docs/screenshots/capa-do-video.png)](https://youtu.be/A_u8fxeK5MQ)
+
+[Assistir no YouTube](https://youtu.be/A_u8fxeK5MQ) — 6 min 23 s, gravado na interface do projeto. Uma cópia do vídeo fica em [`docs/apresentacao.mp4`](docs/apresentacao.mp4).
+
+| Tempo | Conteúdo |
+|---|---|
+| [0:00](https://youtu.be/A_u8fxeK5MQ) | Apresentação, tema e o problema: um streamer que precisa escolher, entre várias lives possíveis no dia, as que não se sobrepõem e rendem a maior audiência |
+| [0:57](https://youtu.be/A_u8fxeK5MQ?t=57) | Exemplo "O guloso falha": uma live longa de valor 10 contra quatro curtas de valor 3 no mesmo horário |
+| [1:19](https://youtu.be/A_u8fxeK5MQ?t=79) | Otimizar agenda: a PD escolhe as quatro curtas e chega a 12 |
+| [1:36](https://youtu.be/A_u8fxeK5MQ?t=96) | Linha do tempo e tabela da PD no passo a passo: o preenchimento de `M[j]` e a reconstrução de trás para frente |
+| [2:13](https://youtu.be/A_u8fxeK5MQ?t=133) | PD × guloso: 12 contra 10, porque o guloso pega primeiro a live de maior valor e bloqueia as outras |
+| [2:47](https://youtu.be/A_u8fxeK5MQ?t=167) | Exemplo pequeno, de 6 tarefas: a PD escolhe A, C, D e F (15) e o guloso fica com 10 |
+| [3:59](https://youtu.be/A_u8fxeK5MQ?t=239) | Exemplo grande, com 1000 tarefas aleatórias: 40 escolhidas, 2.996 contra 1.614 do guloso |
+| [5:10](https://youtu.be/A_u8fxeK5MQ?t=310) | Importação de um arquivo `.json` com a agenda de lives do streamer: 5 de 7 lives escolhidas, 33 contra 29 do guloso |
+| [6:03](https://youtu.be/A_u8fxeK5MQ?t=363) | `npm test`: os 94 testes passam |
+
 ## Integrantes
 
 | Nome | Matrícula |
 |---|---|
 | Matheus Lemes Amaral | 241031852 |
-| Marcos | _a preencher_ |
+| Marcos Vinícius Lima Bezerra | 211062698 |
 
 ## Sobre
 
@@ -20,13 +38,35 @@ Cada live (ou tarefa) tem um horário de início, um horário de fim e um valor 
 - HTML + CSS + JavaScript puro (módulos ES), sem dependências e sem build
 - [Node.js](https://nodejs.org/) 20 ou mais novo, só para servir a página e rodar os testes
 
-## Como rodar
+## Screenshots
 
-```bash
-npm start
-```
+| Tarefas (exemplo das lives carregado) | Agenda otimizada |
+|---|---|
+| ![Tarefas](docs/screenshots/tarefas.png) | ![Agenda otimizada](docs/screenshots/agenda-otimizada.png) |
 
-Abra http://localhost:8000 no navegador. (Para usar outra porta: `PORT=3000 npm start`.)
+| Linha do tempo e tabela da PD, no meio do passo a passo | PD × guloso |
+|---|---|
+| ![Passo a passo da PD](docs/screenshots/passo-a-passo.png) | ![PD × guloso](docs/screenshots/pd-x-guloso.png) |
+
+## Como instalar e rodar
+
+1. Instale o [Node.js](https://nodejs.org/) 20 ou mais novo e confira com `node -v`. Não há `npm install`: o projeto não tem dependências.
+2. Clone o repositório e entre na pasta:
+
+   ```bash
+   git clone https://github.com/projeto-de-algoritmos-2026/G45_Programacao_Dinamica_PA_26.2.git
+   cd G45_Programacao_Dinamica_PA_26.2
+   ```
+
+3. Suba o servidor local:
+
+   ```bash
+   npm start
+   ```
+
+4. Abra http://localhost:8000 no navegador. (Para usar outra porta: `PORT=3000 npm start`.)
+
+Para rodar os testes, veja [Testes](#testes).
 
 ## Como usar
 
@@ -81,6 +121,7 @@ src/visualizacao.js   desenha a linha do tempo, a tabela da PD e a comparação 
 src/app.js            interface: lê as tarefas da tela e mostra o resultado
 src/estilo.css        estilos
 exemplos/             agendas prontas para carregar na interface
+docs/                 vídeo de apresentação e screenshots do README
 tests/                testes automatizados (node --test)
 scripts/servidor.js   servidor local para o `npm start`
 scripts/gerar-exemplo-grande.js   gera exemplos/grande-1000.json (semente fixa)
